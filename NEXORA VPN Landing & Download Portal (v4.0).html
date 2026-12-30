@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEXORA VPN | دانلود نسخه رسمی اندروید (v4)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* پالت رنگی تم تاریک سایبری و سبز زمردی */
+    :root {
+      --bg: #0a0e11;
+      --bg-card: #12181d;
+      --bg-elevated: #171f26;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-accent: rgba(16, 185, 129, 0.35);
+      --emerald: #10b981;
+      --emerald-bright: #34d399;
+      --emerald-glow: rgba(16, 185, 129, 0.35);
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --danger: #64748b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Vazirmatn", system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(16, 185, 129, 0.12), transparent 35%),
+        radial-gradient(circle at 85% 30%, rgba(16, 185, 129, 0.07), transparent 30%),
+        linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 42px 42px, 42px 42px;
+      min-height: 100vh;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: min(1140px, 92%);
+      margin: 0 auto;
+    }
+
+    /* هدر و ناوبری */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      background: rgba(10, 14, 17, 0.8);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      font-size: 1.2rem;
+      letter-spacing: 0.4px;
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: #141a1f;
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.4);
+    }
+
+    .badge-ver {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--emerald-bright);
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid var(--border-accent);
+      padding: 2px 10px;
+      border-radius: 999px;
+      margin-right: 6px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 22px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.94rem;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      border: 1px solid transparent;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #10b981, #059669);
+      color: #04130d;
+      box-shadow: 0 8px 26px rgba(16, 185, 129, 0.28);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(16, 185, 129, 0.4);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.08);
+      border-color: var(--border-accent);
+    }
+
+    /* بخش هیرو */
+    .hero {
+      padding: 64px 0 48px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.1);
+      border: 1px solid var(--border-accent);
+      color: var(--emerald-bright);
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald-bright);
+      box-shadow: 0 0 10px var(--emerald-bright);
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      font-weight: 800;
+      line-height: 1.28;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(90deg, #ffffff, #34d399);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      font-size: 1.04rem;
+      margin-bottom: 28px;
+      max-width: 560px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .changelog-box {
+      background: rgba(18, 24, 29, 0.85);
+      border: 1px solid var(--border);
+      border-right: 3px solid var(--emerald);
+      border-radius: 14px;
+      padding: 16px 20px;
+      font-size: 0.9rem;
+    }
+
+    .changelog-box strong {
+      display: block;
+      margin-bottom: 8px;
+      color: var(--emerald-bright);
+    }
+
+    .changelog-box ul {
+      list-style: none;
+      display: grid;
+      gap: 4px;
+      color: var(--text-muted);
+    }
+
+    /* ویجت تعاملی موبایل */
+    .phone-frame {
+      background: linear-gradient(160deg, #1b2228, #0f1418);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 38px;
+      padding: 18px;
+      max-width: 340px;
+      margin: 0 auto;
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(16, 185, 129, 0.08);
+    }
+
+    .phone-screen {
+      background: #0c1013;
+      border-radius: 26px;
+      padding: 20px 18px 22px;
+      border: 1px solid var(--border);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .phone-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-bottom: 20px;
+    }
+
+    .phone-logo {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--text);
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .status-text {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: 1px;
+      color: var(--danger);
+      transition: color 0.3s ease;
+    }
+
+    .status-text.connected {
+      color: var(--emerald-bright);
+    }
+
+    .status-sub {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+      margin-bottom: 22px;
+    }
+
+    .power-wrap {
+      display: grid;
+      place-items: center;
+      margin: 8px auto 26px;
+    }
+
+    .power-btn {
+      width: 144px;
+      height: 144px;
+      border-radius: 50%;
+      border: 2px solid rgba(255, 255, 255, 0.1);
+      background: radial-gradient(circle at 35% 30%, #232b32, #101519);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transition: all 0.35s ease;
+      box-shadow: inset 0 6px 18px rgba(0, 0, 0, 0.6), 0 0 0 12px rgba(255, 255, 255, 0.02);
+    }
+
+    .power-btn svg {
+      width: 44px;
+      height: 44px;
+      stroke: #64748b;
+      transition: all 0.35s ease;
+    }
+
+    .power-btn.connected {
+      border-color: var(--emerald-bright);
+      box-shadow:
+        0 0 38px rgba(16, 185, 129, 0.45),
+        0 0 0 14px rgba(16, 185, 129, 0.09),
+        inset 0 0 24px rgba(16, 185, 129, 0.25);
+    }
+
+    .power-btn.connected svg {
+      stroke: var(--emerald-bright);
+      filter: drop-shadow(0 0 8px rgba(52, 211, 153, 0.8));
+    }
+
+    .server-pill {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      margin-bottom: 14px;
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 8px;
+      font-size: 0.72rem;
+    }
+
+    .metrics .label {
+      color: var(--text-muted);
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    .metrics .val {
+      font-weight: 700;
+      font-size: 0.84rem;
+      direction: ltr;
+      display: inline-block;
+    }
+
+    /* بخش‌ها */
+    section {
+      padding: 58px 0;
+    }
+
+    .section-head {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 38px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.5rem, 3vw, 2.1rem);
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .section-head p {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+    }
+
+    /* شبکه کارت‌های ویژگی‌ها */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      background: rgba(18, 24, 29, 0.85);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-accent);
+    }
+
+    .card-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid var(--border-accent);
+      color: var(--emerald-bright);
+      display: grid;
+      place-items: center;
+      margin-bottom: 16px;
+      font-weight: 800;
+      font-size: 1.15rem;
+    }
+
+    .card h3 {
+      font-size: 1.06rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* جدول مقایسه */
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 640px;
+    }
+
+    th, td {
+      padding: 15px 18px;
+      text-align: right;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.92rem;
+    }
+
+    th {
+      background: rgba(255, 255, 255, 0.03);
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    th.highlight, td.highlight {
+      background: rgba(16, 185, 129, 0.07);
+    }
+
+    th.highlight {
+      color: var(--emerald-bright);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .check {
+      color: var(--emerald-bright);
+      font-weight: 700;
+    }
+
+    .muted {
+      color: var(--text-muted);
+    }
+
+    /* مراحل نصب */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .step-num {
+      display: inline-grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--emerald);
+      color: #05140e;
+      font-weight: 800;
+      margin-bottom: 12px;
+    }
+
+    /* بنر پشتیبانی */
+    .cta-box {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(18, 24, 29, 0.95));
+      border: 1px solid var(--border-accent);
+      border-radius: 22px;
+      padding: 36px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .cta-box h2 {
+      font-size: 1.5rem;
+      margin-bottom: 6px;
+    }
+
+    .cta-box p {
+      color: var(--text-muted);
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 26px 0;
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      text-align: center;
+      margin-top: 30px;
+    }
+
+    /* واکنش‌گرایی برای موبایل و تبلت */
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .hero p {
+        margin-inline: auto;
+      }
+      .hero-actions {
+        justify-content: center;
+      }
+      .changelog-box {
+        text-align: right;
+      }
+      .grid-3, .steps {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- نوار ناوبری بالا -->
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 64 64" fill="none">
+            <path d="M14 48V18L34 36V26L18 12L10 19V52H18L29 41L23 36L14 48Z" fill="#F8FAFC"/>
+            <path d="M50 16V46L30 28V38L46 52L54 45V12H46L35 23L41 28L50 16Z" fill="#F8FAFC"/>
+            <path d="M18 52L30 40L24 35L14 45L18 52Z" fill="#10B981"/>
+            <path d="M46 12L34 24L40 29L50 19L46 12Z" fill="#10B981"/>
+          </svg>
+        </span>
+        <span>NEXORA VPN</span>
+        <span class="badge-ver">v4.0 — 1405</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#features">قابلیت‌ها</a>
+        <a href="#compare">برتری نسبت به MERAJX</a>
+        <a href="#install">راهنمای نصب</a>
+        <a href="#support">پشتیبانی</a>
+      </nav>
+
+      <a href="https://drive.google.com/file/d/1f85ClYZ-AGoAeztekn0eVEEmENQGPfmF/view?usp=drivesdk" target="_blank" rel="noopener" class="btn btn-primary">دانلود APK</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- بخش اصلی (Hero) و شبیه‌ساز تعاملی -->
+    <section class="hero" id="download">
+      <div>
+        <div class="hero-eyebrow">
+          <span class="dot"></span>
+          نسخه رسمی اندروید | معماری چندموتوره
+        </div>
+        <h1>اتصال امن، هوشمند و فوق‌پایدار با <span>NEXORA VPN</span></h1>
+        <p>
+          اپلیکیشن اندروید <strong>NEXORA-VPN.apk</strong> با پشتیبانی همزمان از هسته‌های
+          Xray، Cloudflare Warp، Lantern، Proton و تونل‌های رایگان، برای عبور پایدار در سخت‌ترین شرایط شبکه طراحی شده است.
+        </p>
+
+        <div class="hero-actions">
+          <a href="https://drive.google.com/file/d/1f85ClYZ-AGoAeztekn0eVEEmENQGPfmF/view?usp=drivesdk" target="_blank" rel="noopener" class="btn btn-primary">
+            دانلود نسخه اندروید (APK)
+          </a>
+          <a href="#install" class="btn btn-ghost">راهنمای نصب</a>
+          <a href="#compare" class="btn btn-ghost">مقایسه با MERAJX VPN</a>
+        </div>
+
+        <div class="changelog-box">
+          <strong>تغییرات کلیدی نسخه v4.0:</strong>
+          <ul>
+            <li>• افزودن هسته Xray در کنار Cloudflare Warp با بازیابی خودکار (WarpRecovery)</li>
+            <li>• یکپارچه‌سازی Lantern، Proton و تونل‌های Tor، VPNGate، Opera، Riseup و VeePN</li>
+            <li>• مدیریت لیست SNI، تست زنده مسیرها (WayTester) و تایل تنظیمات سریع اندروید</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- شبیه‌ساز رابط کاربری موبایل -->
+      <div class="phone-frame" aria-label="شبیه‌ساز رابط کاربری NEXORA VPN">
+        <div class="phone-screen">
+          <div class="phone-topbar">
+            <span class="phone-logo">
+              <svg width="16" height="16" viewBox="0 0 64 64" fill="none">
+                <path d="M14 48V18L34 36V26L18 12L10 19V52H18L29 41L23 36L14 48Z" fill="#F8FAFC"/>
+                <path d="M50 16V46L30 28V38L46 52L54 45V12H46L35 23L41 28L50 16Z" fill="#10B981"/>
+              </svg>
+              NEXORA VPN
+            </span>
+            <span>5G • اندروید</span>
+          </div>
+
+          <div id="statusText" class="status-text">UNPROTECTED</div>
+          <div id="statusSub" class="status-sub">برای اتصال روی دکمه زیر بزنید</div>
+
+          <div class="power-wrap">
+            <button id="powerBtn" class="power-btn" type="button" aria-label="دکمه اتصال">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2v10"/>
+                <path d="M18.4 6.6a9 9 0 1 1-12.77.04"/>
+              </svg>
+            </button>
+          </div>
+
+          <div class="server-pill">
+            <span>Zurich, Switzerland</span>
+            <span id="pingBadge" style="color: var(--emerald-bright); font-weight: 700;">WireGuard / Xray</span>
+          </div>
+
+          <div class="metrics">
+            <div>
+              <span class="label">پینگ</span>
+              <span id="latencyVal" class="val">-- ms</span>
+            </div>
+            <div>
+              <span class="label">دانلود</span>
+              <span id="downVal" class="val">0.0 Mbps</span>
+            </div>
+            <div>
+              <span class="label">زمان</span>
+              <span id="timerVal" class="val">00:00:00</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- بخش قابلیت‌های کلیدی -->
+    <section id="features">
+      <div class="section-head">
+        <h2>قابلیت‌های کلیدی NEXORA VPN</h2>
+        <p>طراحی‌شده بر پایه سورس‌کد واقعی نسخه v4 با تمرکز بر سرعت، پایداری و ابزارهای حرفه‌ای شبکه</p>
+      </div>
+
+      <div class="grid-3">
+        <article class="card">
+          <div class="card-icon">X</div>
+          <h3>هسته Xray و پارس لینک اشتراک</h3>
+          <p>پشتیبانی کامل از فرآیند Xray، خواندن و تبدیل لینک‌های اشتراک‌گذاری (ShareLink) و فایل‌های کانفیگ آماده.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-icon">W</div>
+          <h3>Cloudflare Warp با بازیابی خودکار</h3>
+          <p>مجهز به ماژول‌های WarpRunner و WarpRecovery برای حفظ پایداری تونل و اتصال مجدد خودکار هنگام قطع شبکه.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-icon">LP</div>
+          <h3>یکپارچه‌سازی Lantern و Proton</h3>
+          <p>دسترسی مستقیم به هسته‌های جایگزین Lantern و Proton در کنار ابزارهای Fox و Aether برای مواقع محدودیت شدید.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-icon">∞</div>
+          <h3>مجموعه تونل‌های رایگان</h3>
+          <p>پشتیبانی داخلی از Tor، VPNGate، Opera، Riseup، VeePN و OpenVPN (ovpn) بدون نیاز به نصب اپ جداگانه.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-icon">SNI</div>
+          <h3>مدیریت SNI و تست زنده مسیرها</h3>
+          <p>امکان انتخاب و مدیریت لیست SNI به همراه ابزارهای WayTester و RealTest برای پیدا کردن سریع‌ترین مسیر واقعی.</p>
+        </article>
+
+        <article class="card">
+          <div class="card-icon">OS</div>
+          <h3>امکانات سیستمی اندروید</h3>
+          <p>تایل تنظیمات سریع (Quick Settings Tile)، سوییچ سریع تلگرام، به‌روزرسانی درون‌برنامه‌ای و پشتیبانی از ۴ زبان.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- بخش مقایسه با MERAJX VPN -->
+    <section id="compare">
+      <div class="section-head">
+        <h2>برتری NEXORA VPN نسبت به MERAJX VPN</h2>
+        <p>مقایسه مستقیم امکانات فنی و معماری دو اپلیکیشن بر اساس داده‌های نسخه منتشرشده</p>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ویژگی / قابلیت</th>
+              <th class="highlight">NEXORA VPN (v4)</th>
+              <th>MERAJX VPN (v1.0)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>هسته‌ها و موتورهای اتصال</td>
+              <td class="highlight"><span class="check">✓</span> Xray، Warp، Lantern، Proton، Tor، VPNGate، Opera، Riseup، VeePN</td>
+              <td class="muted">تنها Warp و Psiphon</td>
+            </tr>
+            <tr>
+              <td>بازیابی خودکار هنگام قطع شدن</td>
+              <td class="highlight"><span class="check">✓</span> ماژول اختصاصی WarpRecovery و NetworkMonitor</td>
+              <td class="muted">اشاره‌ای نشده / پایه</td>
+            </tr>
+            <tr>
+              <td>تست زنده و انتخاب هوشمند مسیر</td>
+              <td class="highlight"><span class="check">✓</span> ابزارهای WayTester، RealTest و پینگ‌سنج واقعی</td>
+              <td class="muted">نمایش ساده نقشه مسیر</td>
+            </tr>
+            <tr>
+              <td>مدیریت SNI و لینک‌های اشتراک</td>
+              <td class="highlight"><span class="check">✓</span> پشتیبانی کامل از SniList و ShareLink</td>
+              <td class="muted">ندارد</td>
+            </tr>
+            <tr>
+              <td>امکانات سریع سیستم اندروید</td>
+              <td class="highlight"><span class="check">✓</span> Quick Tile، آپدیت خودکار، میانبر تلگرام</td>
+              <td class="muted">رابط کاربری ساده</td>
+            </tr>
+            <tr>
+              <td>پشتیبانی از زبان‌ها</td>
+              <td class="highlight"><span class="check">✓</span> ۴ زبان (فارسی، انگلیسی، روسی، چینی)</td>
+              <td class="muted">فارسی</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- مراحل نصب -->
+    <section id="install">
+      <div class="section-head">
+        <h2>راهنمای نصب در ۳ مرحله ساده</h2>
+        <p>بدون نیاز به تنظیمات پیچیده، در کمتر از یک دقیقه متصل شوید</p>
+      </div>
+
+      <div class="steps">
+        <div class="card">
+          <span class="step-num">۱</span>
+          <h3>دانلود فایل APK</h3>
+          <p>نسخه رسمی NEXORA-VPN.apk را دریافت و روی گوشی اندروید خود ذخیره کنید.</p>
+        </div>
+        <div class="card">
+          <span class="step-num">۲</span>
+          <h3>اجازه نصب</h3>
+          <p>روی فایل بزنید و در صورت درخواست سیستم، گزینه Allow را برای نصب از منابع ناشناس فعال کنید.</p>
+        </div>
+        <div class="card">
+          <span class="step-num">۳</span>
+          <h3>اتصال با یک لمس</h3>
+          <p>برنامه را باز کنید و روی دکمه مرکزی پاور بزنید تا بهترین مسیر به‌صورت خودکار انتخاب شود.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- بخش پشتیبانی تلگرام -->
+    <section id="support">
+      <div class="cta-box">
+        <div>
+          <h2>پشتیبانی و دریافت کمک</h2>
+          <p>در صورت بروز هرگونه مشکل در نصب یا اتصال، از طریق تلگرام با پشتیبانی در ارتباط باشید.</p>
+        </div>
+        <a href="https://t.me/MEraj003200" target="_blank" rel="noopener" class="btn btn-primary">
+          پشتیبانی تلگرام (@MEraj003200)
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © 2026 NEXORA VPN — طراحی‌شده با تم تاریک سایبری و هویت بصری سبز زمردی
+    </div>
+  </footer>
+
+  <!-- اسکریپت تعاملی دکمه پاور و به‌روزرسانی زنده پینگ، سرعت و تایمر -->
+  <script>
+    const powerBtn = document.getElementById("powerBtn");
+    const statusText = document.getElementById("statusText");
+    const statusSub = document.getElementById("statusSub");
+    const latencyVal = document.getElementById("latencyVal");
+    const downVal = document.getElementById("downVal");
+    const timerVal = document.getElementById("timerVal");
+
+    let connected = false;
+    let seconds = 0;
+    let timerId = null;
+    let statsId = null;
+
+    function formatTime(sec) {
+      const h = String(Math.floor(sec / 3600)).padStart(2, "0");
+      const m = String(Math.floor((sec % 3600) / 60)).padStart(2, "0");
+      const s = String(sec % 60).padStart(2, "0");
+      return `${h}:${m}:${s}`;
+    }
+
+    powerBtn.addEventListener("click", () => {
+      connected = !connected;
+      powerBtn.classList.toggle("connected", connected);
+      statusText.classList.toggle("connected", connected);
+
+      if (connected) {
+        statusText.textContent = "SECURED";
+        statusSub.textContent = "اتصال شما رمزنگاری و برقرار است";
+        latencyVal.textContent = "18 ms";
+        downVal.textContent = "128.6 Mbps";
+        seconds = 0;
+        timerVal.textContent = "00:00:00";
+
+        timerId = setInterval(() => {
+          seconds++;
+          timerVal.textContent = formatTime(seconds);
+        }, 1000);
+
+        statsId = setInterval(() => {
+          const ping = 15 + Math.floor(Math.random() * 14);
+          const speed = (95 + Math.random() * 48).toFixed(1);
+          latencyVal.textContent = `${ping} ms`;
+          downVal.textContent = `${speed} Mbps`;
+        }, 1800);
+      } else {
+        statusText.textContent = "UNPROTECTED";
+        statusSub.textContent = "برای اتصال روی دکمه زیر بزنید";
+        latencyVal.textContent = "-- ms";
+        downVal.textContent = "0.0 Mbps";
+        timerVal.textContent = "00:00:00";
+        clearInterval(timerId);
+        clearInterval(statsId);
+      }
+    });
+  </script>
+</body>
+</html>
